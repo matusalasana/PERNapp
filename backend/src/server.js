@@ -7,6 +7,8 @@ const app = express()
 
 // API Routes
 app.use('/movies', movieRoutes)
+app.use(express.json())
+
 
 app.get('/api/movies', (req, res) => {
     res.send('Hello from backend')

@@ -1,23 +1,19 @@
 import express from 'express'
+import { 
+    getMovies, 
+    createMovie,
+    updateMovie,
+    deleteMovie,
+} from '../controllers/moviesConroller.js'
 
 const routes = express.Router()
 
-routes.get('/', (req, res) => {
-    res.json({message: "Get all movies"})
-})
+routes.get('/', getMovies)
 
-routes.post('/', (req, res) => {
-    res.json({message: "Post a new movie"})
-})
+routes.post('/', createMovie)
 
-routes.put('/:id', (req, res) => {
-    const id = req.params.id
-    res.json({message: `Update a movie with id ${id}`})
-})
+routes.put('/:id', updateMovie)
 
-routes.delete('/:id', (req, res) => {
-    const id = req.params.id
-    res.json({message: `Delete a movie with id ${id}`})
-})
+routes.delete('/:id', deleteMovie)
 
 export default routes
